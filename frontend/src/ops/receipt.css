@@ -1,0 +1,25 @@
+/* The paper: every bill, kitchen ticket and report printed on the 80mm receipt printer (used only inside printBill.js).
+   Pure black, heavy letters: thin or grey ones come out faint. */
+/* No page size here on purpose: the paper is the one set in the printer driver. When a page asks for another size the browser
+   centres it on the driver's paper (blank paper above a short bill) and shrinks a long one to fit. Without it the bill starts at
+   the top and simply ends after its last line. No margin = no browser header or footer. */
+@page { margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; } /* no background: a painted empty page can count as something to print */
+/* An 80mm printer prints 72mm. Some drivers count them from the paper's edge (0-72mm), others from 4mm in (4-76mm), and cut
+   off the rest without a word. So the bill stays inside what both can print: 4mm to 68mm. Narrower paper: all of it. */
+.receipt { width: min(64mm, 100%); margin: 0 0 0 clamp(0mm, (100% - 64mm) / 2, 4mm); padding: 1mm 0.5mm 0; color: #000; font-family: Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.receipt > * { break-inside: avoid; } /* if the driver cuts the roll into pages, never through a line */
+.receipt h3 { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.2; text-align: center; }
+.receipt .c { text-align: center; }
+.receipt .b { font-weight: 800; }
+.receipt hr { height: 0; margin: 7px 0; border: 0; border-top: 1.5px dashed #000; }
+.receipt .ln { display: flex; justify-content: space-between; gap: 10px; }
+.receipt .ln > :last-child:not(:first-child) { flex: none; max-width: 62%; text-align: right; }
+/* item | qty x price | amount (--amount: the widest one on this bill, set in printBill.js) */
+.receipt .it { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(90px) var(--amount, auto); gap: 4px; padding: 2px 0; }
+.receipt .it > :not(:first-child) { text-align: right; }
+.receipt .it > :nth-child(2) { min-width: 62px; }
+.receipt .it > :nth-child(3) { min-width: 62px; white-space: nowrap; }
+.receipt .total { margin: 4px 0; padding: 4px 0; border-top: 2px solid #000; border-bottom: 2px solid #000; font-size: 16px; }
+.receipt .total + hr { display: none; }

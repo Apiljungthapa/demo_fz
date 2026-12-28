@@ -1,0 +1,8 @@
+[Unit]
+Description=A fresh ForthPOS sample hotel every night
+
+[Timer]
+OnCalendar=*-*-* 03:30 Asia/Kathmandu
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Start the ForthPOS demo again with a fresh sample hotel
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart forthpos-demo

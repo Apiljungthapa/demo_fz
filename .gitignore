@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+demo-data/
+.pytest_cache/
+*.db*
+backend/media/
+
+# Node
+node_modules/
+# frontend/dist is kept: the demo runs from it without Node
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

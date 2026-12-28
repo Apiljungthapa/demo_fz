@@ -1,0 +1,250 @@
+/* Makes the restaurant, front-desk, stock and payroll screens look like the rest of the admin panel (same colours, font and cards). Loaded after ops.css. */
+.ops {
+  --brand: #1e40af;
+  --brand-strong: #1e3a8a;
+  --brand-soft: #dbeafe;
+  --ok: #15803d;
+  --ok-soft: #e8f7ee;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #dfe5ee;
+  --surface-2: #f7f9fc;
+  --grey-soft: #edf1f7;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(23, 37, 84, 0.05), 0 8px 24px -12px rgba(23, 37, 84, 0.14);
+  --font: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  background: transparent;
+  min-height: 0;
+}
+
+.ops .page-head { align-items: flex-end; margin-bottom: 20px; }
+.ops .page-head h1 { font-size: clamp(28px, 3.2vw, 36px); font-weight: 800; line-height: 1.1; }
+.ops h2 { font-weight: 700; }
+
+/* stat cards: keep their natural height (the admin .stat rules would otherwise stretch them) */
+.ops .stats { align-content: start; grid-auto-rows: min-content; margin-bottom: 0; gap: 14px; }
+.ops .stat { overflow: hidden; position: relative; padding: 18px 20px; gap: 0; }
+.ops .stat .v { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.ops .stat.hero { background: var(--grad); border: 0; min-height: 0; padding: 18px 20px; } /* .hero is also a website class */
+.ops .stat.hero::before { display: none; }
+
+.ops .badge::before { display: none; }
+.ops .badge.ok { background: var(--ok-soft); color: var(--ok); }
+.ops .delta-up { color: var(--ok); }
+.ops .dot.available { background: var(--ok); }
+.ops .room-card.available { border-color: var(--ok); background: var(--ok-soft); }
+.ops .card { border-color: var(--line); }
+.ops .tab.active { border-bottom-color: var(--brand); }
+.ops .btn { font-weight: 700; }
+.ops .btn.primary { background: var(--grad-button); border-color: transparent; }
+.ops .btn.primary:hover:not(:disabled) { background: var(--grad-button-hover); }
+.ops .tools-bar { margin-bottom: 14px; }
+
+/* The date and language switch sit on one slim line above each screen */
+.ops-bar { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: -8px 0 6px; font-size: 13px; color: var(--text-2); }
+.ops-bar .bold { color: var(--ink); }
+
+/* ---------- page heads with a one-line description ---------- */
+.ops .page-head .sub { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- tabs as a pill bar (no scrollbar) ---------- */
+.ops .tabs { display: flex; gap: 4px; padding: 5px; margin-bottom: 14px; background: var(--grey-soft); border: 0; border-radius: 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; width: fit-content; max-width: 100%; }
+.ops .tabs::-webkit-scrollbar { display: none; }
+.ops .tabs-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; max-width: 100%; }
+.ops .tabs-row > .tabs { margin-bottom: 0; }
+.ops .tabs-row:has(+ .tab-help) { margin-bottom: 10px; }
+.ops .help-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 800; }
+.ops .help-btn:hover { color: var(--brand-strong); border-color: var(--brand); }
+.ops .tab-help { display: flex; align-items: flex-start; gap: 12px; }
+.ops .tab-help > span { flex: 1; }
+.ops .help-hide { flex: none; border: 0; background: none; padding: 0 2px; font: inherit; font-size: 13px; font-weight: 700; color: var(--brand-strong); cursor: pointer; }
+.ops .help-hide:hover { text-decoration: underline; }
+.ops .tab { margin: 0; border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.ops .tab:hover:not(.active) { color: var(--ink); background: rgba(255, 255, 255, 0.6); }
+.ops .tab.active { background: var(--surface); color: var(--brand-strong); box-shadow: 0 1px 3px rgba(23, 37, 84, 0.14); border: 0; }
+.ops .tab-help { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #f4f8ff; border-left: 3px solid var(--brand); font-size: 13.5px; }
+
+/* ---------- chips ---------- */
+.ops .chip { font-weight: 700; font-size: 13.5px; min-height: 36px; }
+.ops .chip:hover:not(.active) { border-color: var(--brand); }
+.ops .chip.active { background: var(--grad-button); border-color: transparent; }
+
+/* ---------- cards and rows ---------- */
+.ops .card { transition: box-shadow .15s, border-color .15s; }
+.ops .card-head h2 { font-size: 17px; }
+.ops .list-row { padding: 12px 0; }
+.ops .empty { border: 1px dashed var(--border-input, #cbd3df); border-radius: 14px; background: var(--surface-2); padding: 32px 16px; }
+
+/* ---------- website booking cards ---------- */
+.ops .booking-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 18px; }
+.ops .booking-card .avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: var(--brand-strong); background: var(--brand-soft); }
+.ops .booking-card .info { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px; }
+.ops .booking-card .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- room cards (also the room pickers) ---------- */
+.ops .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.ops .room-card { position: relative; overflow: hidden; border-width: 1px; border-left-width: 5px; min-height: 124px; padding: 14px 16px; box-shadow: var(--shadow); transition: transform .12s, box-shadow .15s; }
+.ops .room-card:hover { transform: translateY(-2px); }
+.ops .room-card .no { font-size: 28px; }
+.ops .room-card.available { border-color: var(--line); border-left-color: var(--ok); background: var(--surface); }
+.ops .room-card.occupied { border-color: var(--line); border-left-color: var(--red); background: var(--surface); }
+.ops .room-card.cleaning { border-color: var(--line); border-left-color: var(--amber); background: var(--surface); }
+.ops .room-card.maintenance { border-color: var(--line); border-left-color: #78716c; background: var(--grey-soft); }
+.ops .booking-card .actions .badge { align-self: center; flex: none; padding: 6px 12px; font-size: 13px; }
+.ops .ok-text { color: var(--ok); }
+
+/* ---------- search box with its icon; section titles with a rule ---------- */
+.ops .search-box { position: relative; min-width: 0; }
+.ops .search-box > .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.ops .search-box > input { padding-left: 40px; }
+.ops .floor-title { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.ops .floor-title h3 { font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.ops .floor-rule { flex: 1; height: 1px; background: var(--line); min-width: 12px; }
+.ops .floor-counts { display: flex; gap: 12px; font-size: 12.5px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.ops .floor-counts > span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ---------- Front desk: the room board ---------- */
+.ops .board-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 18px; }
+.ops .board-tools .search-box { flex: 0 1 300px; }
+.ops .board-tools .chips { flex: 1 1 420px; padding-bottom: 0; }
+.ops .chip { display: inline-flex; align-items: center; gap: 6px; }
+.ops .chip-n { font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--grey-soft); color: var(--muted); }
+.ops .chip.active .chip-n { background: rgba(255, 255, 255, .25); color: inherit; }
+.ops .dot.arriving { background: var(--blue); } .ops .dot.leaving { background: var(--amber); border-radius: 2px; }
+.ops .floor { margin-bottom: 24px; }
+.ops .stats.mb { margin-bottom: 16px; }
+.ops .without-room .chips.wrap .chip { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; text-align: left; line-height: 1.3; padding-top: 7px; padding-bottom: 7px; }
+
+.ops .room-grid.board { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; align-items: stretch; }
+.ops .room-grid.board .room-card { min-height: 0; padding: 0; gap: 0; display: flex; flex-direction: column; }
+.ops .room-grid.board .room-card:hover { transform: none; box-shadow: 0 1px 2px rgba(23, 37, 84, .06), 0 12px 28px -14px rgba(23, 37, 84, .28); }
+.ops .room-grid.board .room-card.occupied { background: #f8fbff; }
+.ops .room-grid.board .room-card.cleaning { background: #fffcf5; }
+.ops .room-grid.board .room-card.late { box-shadow: 0 0 0 2px #f6b7bd, var(--shadow); }
+.ops .room-card .room-main { flex: 1; min-height: 118px; padding: 12px 14px 12px; gap: 1px; }
+.ops .room-card .room-main:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.ops .room-card .room-main > .room-top { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+.ops .room-grid.board .room-card .no { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.ops .room-state { font-size: 11.5px; font-weight: 750; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.ops .room-state::first-letter { text-transform: uppercase; }
+.ops .room-state.available { background: var(--ok-soft); color: var(--ok); }
+.ops .room-state.occupied { background: var(--red-soft); color: var(--red); }
+.ops .room-state.cleaning { background: var(--amber-soft); color: var(--amber); }
+.ops .room-state.maintenance { background: #e7e5e4; color: #57534e; }
+.ops .room-type { display: block !important; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops .room-body { margin-top: auto; padding-top: 9px; gap: 1px; min-width: 0; }
+.ops .room-guest { font-size: 14.5px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops .room-when { font-size: 12.5px; color: var(--muted); }
+.ops .room-when.leaving { color: var(--amber); font-weight: 700; }
+.ops .room-when.late { color: var(--red); font-weight: 750; }
+.ops .room-money { font-size: 12.5px; font-weight: 700; }
+.ops .room-money.due { color: var(--ink); }
+.ops .room-money.paid { color: var(--ok); }
+.ops .room-body.arrive { margin-top: auto; padding: 7px 10px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
+.ops .room-body.arrive .room-when { color: inherit; font-weight: 700; }
+.ops .room-body.arrive .room-guest { color: var(--ink); }
+.ops .room-quick { display: flex; gap: 6px; padding: 0 14px 12px; }
+.ops .room-quick .btn { flex: 1; }
+.ops .room-next { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; padding: 8px 14px; border: 0; border-top: 1px dashed var(--line); background: var(--surface-2); font: inherit; font-size: 12.5px; color: var(--ink); text-align: left; cursor: pointer; }
+.ops .room-next:hover { background: var(--brand-soft); }
+.ops .room-next .lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ops .room-next .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops .room-next .more { font-weight: 800; color: var(--brand-strong); }
+.ops .room-next .dot { width: 8px; height: 8px; flex: none; }
+
+/* ---------- Restaurant: the floor (tables and open takeaways) ---------- */
+.ops .pos-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+.ops .pos-kpis { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; }
+.ops .pos-kpis > div { display: flex; flex-direction: column; gap: 1px; min-width: 128px; padding: 9px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.ops .pos-kpis .k { font-size: 12px; font-weight: 650; color: var(--muted); }
+.ops .pos-kpis b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.ops .pos-kpis b .muted { font-size: 15px; font-weight: 700; }
+.ops .pos-sub { margin-top: 26px; }
+.ops .table-grid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+.ops .table-card { gap: 3px; justify-content: flex-start; min-height: 116px; padding: 12px 14px; border-width: 1px; border-left-width: 5px; border-color: var(--line); box-shadow: var(--shadow); transition: transform .12s, box-shadow .15s; }
+.ops .table-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(23, 37, 84, .06), 0 12px 28px -14px rgba(23, 37, 84, .28); }
+.ops .table-card:active { transform: scale(.98); }
+.ops .table-card .tc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ops .table-card .nm { min-width: 0; font-size: 19px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops .tc-seats { display: inline-flex; align-items: center; gap: 3px; flex: none; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ops .tc-seats .ico { width: 14px; height: 14px; }
+.ops .tc-amt { margin-top: auto; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.ops .tc-amt.opened { font-size: 14px; color: var(--amber); }
+.ops .tc-meta { font-size: 12.5px; color: var(--muted); }
+.ops .tc-free { margin-top: auto; font-size: 14px; font-weight: 750; color: var(--ok); }
+.ops .table-card.free { border-left-color: var(--ok); background: var(--surface); }
+.ops .table-card.busy { border-color: #c9dcfb; border-left-color: var(--brand); background: #f4f8ff; }
+.ops .table-card.opened { border-left-color: var(--amber); background: #fffcf5; }
+.ops .table-card.take { border-style: solid; border-left-color: var(--blue); background: var(--surface); }
+.ops .table-card.long .tc-meta { color: var(--amber); font-weight: 750; }
+.ops .open-bill { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.ops .open-bill:hover { border-color: var(--brand); }
+.ops .open-bill .ico { color: var(--muted); }
+.ops .ob-tag { flex: none; min-width: 52px; max-width: 96px; padding: 8px 10px; border-radius: 12px; text-align: center; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops .ob-tag.table { background: var(--brand-soft); color: var(--brand-strong); }
+.ops .ob-tag.take { background: var(--blue-soft); color: var(--blue); font-size: 12.5px; }
+
+/* ---------- Restaurant: taking an order ---------- */
+.ops .order-head { align-items: center; gap: 14px; }
+.ops .order-head .order-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ops .order-head h1 { font-size: clamp(24px, 2.6vw, 32px); }
+.ops .menu-tools { display: flex; flex-direction: column; gap: 10px; }
+.ops .menu-sec { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.ops .menu-sec span { font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+.ops .menu-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ops .menu-card { position: relative; min-height: 86px; border-radius: 14px; box-shadow: var(--shadow); transition: transform .1s, border-color .15s, background .15s; }
+.ops .menu-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+.ops .menu-card:active { transform: scale(.97); background: var(--brand-soft); }
+.ops .menu-card.in-bill { border-color: #a9c6f8; background: #f4f8ff; }
+.ops .in-bill-qty { position: absolute; top: -8px; right: -6px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 3px 8px rgba(30, 64, 175, .35); }
+.ops .mc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ops .tile { box-shadow: var(--shadow); }
+.ops .cart { position: sticky; top: 16px; align-self: start; overflow: hidden; }
+.ops .cart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.ops .cart-head b { font-size: 17px; font-weight: 800; }
+.ops .cart-empty { padding: 26px 8px; text-align: center; }
+.ops .line-note { margin-top: 2px; font-size: 12.5px; font-weight: 650; font-style: italic; color: var(--amber); }
+.ops .line-note::before { content: '✎ '; font-style: normal; }
+.ops .note-btn { padding: 4px 2px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--brand-strong); cursor: pointer; }
+.ops .note-btn:hover { text-decoration: underline; }
+.ops .cart-actions { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; }
+.ops .cart-actions .grid2 { gap: 8px; }
+.ops .cart-actions .grid2 .btn { min-width: 0; padding: 4px 10px; white-space: normal; line-height: 1.2; text-align: center; }
+.ops .change-due { padding: 10px 14px; border-radius: 12px; background: var(--ok-soft); color: var(--ok); font-size: 18px; font-weight: 800; }
+.ops .pick-row { text-align: left; font: inherit; color: inherit; cursor: pointer; border-width: 2px; }
+.ops .pick-row.on { border-color: var(--brand); background: #f4f8ff; }
+@media (min-width: 900px) {
+  .ops .cart-lines { max-height: calc(100vh - 430px); min-height: 90px; overflow-y: auto; }
+}
+@media (max-width: 899px) {
+  .ops .order-bar { position: sticky; bottom: 0; z-index: 10; margin-top: 14px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #fbf8f8 72%, rgba(248, 250, 252, 0)); }
+  .ops .order-bar .btn { box-shadow: 0 8px 24px -8px rgba(23, 37, 84, .45); }
+}
+
+/* ---------- phones: two rooms / tables to a row, smaller cards ---------- */
+@media (max-width: 560px) {
+  .ops .board-tools .search-box { flex: 1 1 100%; }
+  .ops .board-tools .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; }
+  .ops .board-tools .chips::-webkit-scrollbar { display: none; }
+  .ops .room-rate { display: none; }
+  .ops .room-grid.board, .ops .table-grid, .ops .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ops .room-card .room-main { min-height: 104px; padding: 10px 11px; }
+  .ops .room-grid.board .room-card .no { font-size: 22px; }
+  .ops .room-state { font-size: 10.5px; padding: 2px 7px; }
+  .ops .room-guest { font-size: 13.5px; }
+  .ops .room-quick { padding: 0 11px 10px; }
+  .ops .room-quick .btn { padding: 0 8px; }
+  .ops .room-next { padding: 7px 11px; }
+  .ops .room-next .lbl { display: none; }
+  .ops .floor-counts { gap: 8px; }
+  .ops .pos-kpis { width: 100%; }
+  .ops .pos-kpis > div { flex: 1 1 0; min-width: 0; padding: 8px 10px; }
+  .ops .pos-kpis b { font-size: 17px; }
+  .ops .pos-bar > .btn { width: 100%; }
+  .ops .table-card { min-height: 104px; padding: 10px 12px; }
+  .ops .order-head { flex-wrap: nowrap; gap: 10px; }
+  .ops .order-head .btn { padding: 0 12px; flex: none; }
+  .ops .order-head h1 { font-size: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ops .menu-tools .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; }
+  .ops .menu-tools .chips::-webkit-scrollbar { display: none; }
+}
